@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <h1 id="hero-title">فاحص الروابط السيبراني</h1>
+    <p id="hero-sub" class="sub">واجهة آمنة وثنائية اللغة لفحص الروابط قبل زيارتها.</p>
+  </section>
+
+  <section class="panel">
+    <form id="scan-form" class="form" novalidate>
+      <label class="hint" for="url"><span id="url-label">أدخل الرابط المراد فحصه</span></label>
+      <div class="input-wrap">
+        <input id="url" name="url" type="url" inputmode="url" placeholder="https://example.com" required pattern="https?://.+" class="ltr" />
+        <button id="btn-scan" type="submit" class="btn"><span id="scan-text">فحص الرابط</span></button>
+        <button id="btn-clear" type="button" class="btn btn-ghost" onclick="clearForm()">مسح</button>
+      </div>
+      <div class="status" aria-live="polite">
+        <span class="dot" id="dot"></span>
+        <span id="status">جاهز للفحص</span>
+      </div>
+      <p class="hint" id="hint">سيتم إرسال الرابط بشكل آمن. ننصح باستخدام HTTPS.</p>
+    </form>
+
+    <div id="result" class="result" hidden>
+      <div id="verdict" class="badge">—</div>
+      <div class="cards">
+        <div class="card"><span class="k" id="k-protocol">البروتوكول</span><span class="v" id="v-protocol">—</span></div>
+        <div class="card"><span class="k" id="k-ssl">شهادة SSL</span><span class="v" id="v-ssl">—</span></div>
+        <div class="card"><span class="k" id="k-status">رمز الاستجابة</span><span class="v" id="v-status">—</span></div>
+        <div class="card"><span class="k" id="k-ip">عنوان IP</span><span class="v" id="v-ip">—</span></div>
+        <div class="card"><span class="k" id="k-location">الموقع</span><span class="v" id="v-location">—</span></div>
+        <div class="card"><span class="k" id="k-duration">المدة (ث)</span><span class="v" id="v-duration">—</span></div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" style="padding:18px;margin-top:16px">
+    <details>
+      <summary style="cursor:pointer; font-weight:800">ℹ︎ <span id="about-title">عن المشروع</span></summary>
+      <div style="margin-top:12px">
+        <p id="about-text" class="hint">
+          هذه الواجهة بثيم سايبر (أسود/نيون أخضر) وبشكل ثنائي اللغة. بعد دمجها مع الخلفية (Flask) ستعرض نتيجة الفحص مع تفاصيل تقنية.
+          يمكن فرض HTTPS عبر Let’s Encrypt أو Cloudflare.
+        </p>
+        <ul class="hint" id="features">
+          <li>✔️ تحقق من البروتوكول (HTTP/HTTPS)</li>
+          <li>✔️ حالة شهادة SSL</li>
+          <li>✔️ رمز الاستجابة</li>
+          <li>✔️ عنوان IP</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+{% endblock %}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{ title or "FA URL Inspector" }}</title>
+  <meta name="description" content="Cyber-themed, bilingual UI for FA URL Inspector by Afrah Aseeri"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cyber.css') }}">
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <a class="brand" href="{{ url_for('home') }}">
+      <div class="logo">FA</div>
+      <div class="title"><span id="brand">FA URL Inspector</span></div>
+    </a>
+    <div class="lang" role="group" aria-label="Language toggle">
+      <button id="btn-ar" class="active" onclick="setLang('ar')">AR</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <div class="wrap">© <span id="brand-mini">FA URL Inspector</span> · Built with ♥ by Afrah Aseeri</div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
